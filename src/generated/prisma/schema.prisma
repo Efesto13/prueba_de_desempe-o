@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CONDUCTOR
+  ADMIN
+}
+
+enum Estado {
+  ACTIVO
+  EN_RUTA
+  INACTIVO
+}
+
+model Conductor {
+  id          String @id @default(uuid())
+  nombre      String
+  password    String
+  licencia    String @unique
+  numberPhobe String @unique
+  estado      Estado @default(ACTIVO)
+  role        Role   @default(CONDUCTOR)
+}
+
+// model Vehicle {
+//   id          String   @id @default(uuid())
+//   plate        String
+//   model       String
+//   capacity        Int
+//   conductor   User @relation(fields: [UserId], references: [id])
+//   conductorId String
+// }
